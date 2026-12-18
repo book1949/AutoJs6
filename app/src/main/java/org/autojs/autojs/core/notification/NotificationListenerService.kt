@@ -5,6 +5,7 @@ import android.content.Context
 import android.provider.Settings
 import android.service.notification.StatusBarNotification
 import org.autojs.autojs.core.accessibility.NotificationListener
+import org.autojs.autojs.permission.MuseHandPermissionGate
 import java.util.concurrent.CopyOnWriteArrayList
 import android.service.notification.NotificationListenerService as AndroidNotificationListenerService
 
@@ -48,6 +49,8 @@ class NotificationListenerService : AndroidNotificationListenerService() {
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
+        // MuseHand: 通知监听开关关掉时, 不向脚本分发任何通知.
+        if (!MuseHandPermissionGate.isEnabled(this, "notification_listener")) return
         statusBarListeners.forEach { it.onPosted(sbn) }
         for (listener in mNotificationListeners) {
             listener.onNotification(Notification.create(sbn.notification, sbn.packageName))

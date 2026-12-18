@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import org.autojs.autojs.util.IntentUtils;
 import org.autojs.autojs.permission.LocalNetworkPermission;
+import org.autojs.autojs.permission.MuseHandPermissionGate;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -17,6 +18,7 @@ public class Permissions {
     static final int REQUEST_CODE = 18777;
 
     public static String[] getPermissionsNeedToRequest(Context context, String[] permissions) {
+        permissions = MuseHandPermissionGate.filterRequestable(context, permissions);
         ArrayList<String> list = new ArrayList<>();
         for (String permission : permissions) {
             if (!permission.startsWith("android.permission.")) {
@@ -43,6 +45,9 @@ public class Permissions {
     }
 
     public static void requestPermissions(Context context, String[] permissions) {
+        // MuseHand: 用户手动关掉的权限组, 脚本请求直接拒绝.
+        permissions = MuseHandPermissionGate.filterRequestable(context, permissions);
+        if (permissions.length == 0) return;
         Intent intent = new Intent(context, PermissionRequestActivity.class)
                 .putExtra(PermissionRequestActivity.EXTRA_PERMISSIONS, permissions);
         IntentUtils.startSafely(intent, context);
