@@ -2258,7 +2258,7 @@ val decodeMuseHandIcon by tasks.registering {
 android {
     sourceSets {
         getByName("main") {
-            res.srcDir(museHandIconResDir)
+            res.srcDir(museHandIconResDir.get().asFile)
         }
     }
 }
