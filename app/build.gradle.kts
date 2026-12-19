@@ -2251,7 +2251,8 @@ val decodeMuseHandIcon by tasks.registering {
         val target = museHandIconResDir.get().file("mipmap-xxxhdpi/ic_musehand_hires.png").asFile
         target.parentFile.mkdirs()
         val text = b64File.asFile.readText().replace(Regex("\\s"), "")
-        target.writeBytes(java.util.Base64.getDecoder().decode(text))
+        val decoder = Class.forName("java.util.Base64").getMethod("getDecoder").invoke(null)
+        target.writeBytes(decoder.javaClass.getMethod("decode", String::class.java).invoke(decoder, text) as ByteArray)
     }
 }
 android {
