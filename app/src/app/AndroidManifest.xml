@@ -383,6 +383,19 @@
         <!-- zh-CN: 从主清单移来的宿主专用声明 (docs/inrt-slim/ROADMAP.md P1.3, P1.4, D15): 宿主页面, 宿主面向插件的入口, 打包应用中没有调用方的触发与接收器. 类暂留 main, 随 P4 / P6 移走. -->
 
         <activity
+            android:name="org.autojs.autojs.ui.musehand.MuseHandHomeActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|locale"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme.FullScreen" />
+
+        <activity
+            android:name="org.autojs.autojs.ui.musehand.MuseHandPermissionActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|locale"
+            android:exported="false"
+            android:theme="@style/AppTheme.FullScreen" />
+
+        <activity
             android:name="org.autojs.autojs.ui.main.MainActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|locale"
             android:exported="true"

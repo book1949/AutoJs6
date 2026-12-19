@@ -72,7 +72,7 @@ enum class Language(@JvmField val languageTag: String, @KeyRes private val keyRe
     companion object {
 
         @JvmStatic
-        fun getPrefLanguage() = getPrefLanguageOrNull() ?: AUTO
+        fun getPrefLanguage() = getPrefLanguageOrNull() ?: ZH_HANS
 
         @JvmStatic
         fun getPrefLanguageOrNull(): Language? {

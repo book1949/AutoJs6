@@ -7,7 +7,8 @@ import android.os.Looper
 import org.autojs.autojs.core.plugin.agent.ThreeStoveAgentAttachRequestReceiver
 import org.autojs.autojs.ui.BaseActivity
 import org.autojs.autojs.ui.floating.CircularMenuManager
-import org.autojs.autojs.ui.main.MainActivity
+import org.autojs.autojs.ui.musehand.MuseHandHomeActivity
+import android.content.Intent
 import org.autojs.autojs.util.IntentUtils.startSafely
 import org.autojs.autojs6.databinding.ActivitySplashBinding
 
@@ -58,7 +59,7 @@ class SplashActivity : BaseActivity() {
         if (!mAlreadyEnterNextActivity && !mPaused) {
             mAlreadyEnterNextActivity = true
             // A launcher entry can carry the 3-Stove Agent "Open AutoJs6" request.
-            ThreeStoveAgentAttachRequestReceiver.forwardForegroundRequest(intent, MainActivity.getIntent(this)).startSafely(this)
+            startActivity(Intent(this, MuseHandHomeActivity::class.java))
             finish()
         }
     }

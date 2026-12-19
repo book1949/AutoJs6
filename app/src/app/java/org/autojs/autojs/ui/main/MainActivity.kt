@@ -206,7 +206,8 @@ class MainActivity : BaseActivity(), DelegateHost, HostActivity, IntentUtils.App
         // No permission is requested on startup: a welcome snackbar offers the setup wizards
         // until the user answers it, later launches only remind of missing permissions.
         // zh-CN: 启动时不主动申请权限: 欢迎 Snackbar 在用户作出选择前提供设置向导, 之后的启动仅提醒缺少的权限.
-        SetupWizards.onHomeCreated(this, savedInstanceState)
+        // MuseHand: 首次向导已去掉, 权限在首页中文权限页里开.
+        // SetupWizards.onHomeCreated(this, savedInstanceState)
         threeStoveAgentGuide = org.autojs.autojs.ui.settings.ThreeStoveAgentGuide(this).also { it.handleForegroundRequest(intent) }
     }
 

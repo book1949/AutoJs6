@@ -77,7 +77,12 @@ abstract class BaseActivity : AppCompatActivity() {
     private fun setApplicationLocale(context: Context) {
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
-                LocaleUtils.setApplicationLocale(AppCompatDelegate.getApplicationLocales())
+                // MuseHand: 默认简体中文; 用户在设置里改过语言后尊重其选择.
+                if (AppCompatDelegate.getApplicationLocales().isEmpty) {
+                    LocaleUtils.setLocale(context, java.util.Locale.forLanguageTag("zh-Hans"))
+                } else {
+                    LocaleUtils.setApplicationLocale(AppCompatDelegate.getApplicationLocales())
+                }
             }
             else -> when (Language.getPrefLanguage().isAuto()) {
                 true -> LocaleUtils.setFollowSystem(context)
