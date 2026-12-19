@@ -40,17 +40,20 @@ class MuseHandHomeActivity : BaseActivity() {
             setPadding(0, dp(8), 0, dp(36))
         })
         root.addView(mosaicStrip())
-        root.addView(bigButton("✦ 开始陪我操作", Color.rgb(214, 51, 132)) {
+        root.addView(bigButton("✦ 开始陪我操作（你说话，我点屏幕）", Color.rgb(214, 51, 132)) {
             toast("陪同操作通道正在接入，先去开权限")
             startActivity(Intent(this, MuseHandPermissionActivity::class.java))
         })
-        root.addView(bigButton("权限设置", Color.rgb(37, 99, 235)) {
+        root.addView(bigButton("权限设置（开不开你说了算）", Color.rgb(37, 99, 235)) {
             startActivity(Intent(this, MuseHandPermissionActivity::class.java))
         })
-        root.addView(bigButton("急停", Color.rgb(200, 50, 60)) {
+        root.addView(bigButton("急停（立刻停下所有操作）", Color.rgb(200, 50, 60)) {
             toast("已急停：没有正在运行的操作")
         })
-        root.addView(bigButton("高级功能", Color.rgb(146, 64, 14)) {
+        root.addView(bigButton("重要提醒（像来电一样响铃弹窗）", Color.rgb(5, 150, 105)) {
+            MuseHandAlertActivity.show(this, "重要提醒", "这是测试提醒。手机静音时不会响，尊重你的静音设置。")
+        })
+        root.addView(bigButton("高级功能（脚本与文件，平时不用）", Color.rgb(146, 64, 14)) {
             startActivity(Intent(this, MainActivity::class.java))
         })
         root.addView(TextView(this).apply {
@@ -90,7 +93,7 @@ class MuseHandHomeActivity : BaseActivity() {
     private fun bigButton(label: String, color: Int, onClick: () -> Unit): Button =
         Button(this).apply {
             text = label
-            textSize = 22f
+            textSize = 20f
             setTextColor(Color.WHITE)
             isAllCaps = false
             background = GradientDrawable().apply {
@@ -130,19 +133,26 @@ class MuseHandPermissionActivity : BaseActivity() {
             setTextColor(Color.rgb(190, 190, 205))
             setPadding(0, 0, 0, dp(28))
         })
-        item(root, "无障碍服务", "让我能看懂屏幕、替你点按") {
+        item(root, "无障碍服务（让我能点屏幕）", "让我能看懂屏幕、替你点按") {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
-        item(root, "显示在其他应用上层", "悬浮按钮，操作时能随时急停") {
+        item(root, "显示在其他应用上层（悬浮急停按钮）", "悬浮按钮，操作时能随时急停") {
             startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, pkgUri()))
         }
-        item(root, "所有文件访问", "读写脚本和文件") {
+        item(root, "所有文件访问（读写脚本文件）", "读写脚本和文件") {
             startActivity(Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, pkgUri()))
         }
-        item(root, "应用权限（相机/麦克风等）", "在系统里逐项允许或拒绝") {
+        item(root, "应用权限（相机、麦克风等）", "在系统里逐项允许或拒绝") {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkgUri()))
         }
-        item(root, "忽略电池优化", "后台不被系统杀掉") {
+        item(root, "全屏通知（重要事像来电弹窗）", "静音时不响，尊重你的静音设置") {
+            if (android.os.Build.VERSION.SDK_INT >= 34) {
+                startActivity(Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT", pkgUri()))
+            } else {
+                startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkgUri()))
+            }
+        }
+        item(root, "忽略电池优化（后台不被杀掉）", "后台不被系统杀掉") {
             startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
         }
         setContentView(ScrollView(this).apply { addView(root) })

@@ -390,6 +390,15 @@
             android:theme="@style/AppTheme.FullScreen" />
 
         <activity
+            android:name="org.autojs.autojs.ui.musehand.MuseHandAlertActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|locale"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:showWhenLocked="true"
+            android:theme="@style/AppTheme.FullScreen"
+            android:turnScreenOn="true" />
+
+        <activity
             android:name="org.autojs.autojs.ui.musehand.MuseHandPermissionActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|locale"
             android:exported="false"
