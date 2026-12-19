@@ -1394,13 +1394,13 @@ android {
         release {
             isMinifyEnabled = false
             proguardFiles(*proguardFiles)
-            niceSigningConfig?.let { signingConfig = it }
+            signingConfig = niceSigningConfig ?: signingConfigs.getByName("debug")
         }
 
         debug {
             isMinifyEnabled = getByName(buildTypeRelease).isMinifyEnabled
             proguardFiles(*proguardFiles)
-            niceSigningConfig?.let { signingConfig = it }
+            signingConfig = niceSigningConfig ?: signingConfigs.getByName("debug")
         }
     }
 
