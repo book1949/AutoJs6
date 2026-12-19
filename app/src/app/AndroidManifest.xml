@@ -470,12 +470,6 @@
             android:theme="@style/AppTheme.Settings" />
 
         <activity
-            android:name="org.autojs.autojs.ui.settings.PermissionSwitchActivity"
-            android:exported="false"
-            android:label="MuseHand 权限开关"
-            android:theme="@style/AppTheme.Settings" />
-
-        <activity
             android:name="org.autojs.autojs.ui.settings.CodeEditorSettingsActivity"
             android:theme="@style/AppTheme.Settings" />
 

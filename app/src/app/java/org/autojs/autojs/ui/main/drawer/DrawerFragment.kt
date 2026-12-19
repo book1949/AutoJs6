@@ -81,7 +81,6 @@ import org.autojs.autojs.ui.floating.CircularMenuManager
 import org.autojs.autojs.ui.fragment.BindingDelegates.viewBinding
 import org.autojs.autojs.ui.main.MainActivity
 import org.autojs.autojs.ui.settings.AboutActivity
-import org.autojs.autojs.ui.settings.PermissionSwitchActivity
 import org.autojs.autojs.ui.settings.PreferencesActivity
 import org.autojs.autojs.ui.settings.TrashAndVersionHistorySettingsActivity
 import org.autojs.autojs.ui.storage.TrashActivity
@@ -170,7 +169,6 @@ open class DrawerFragment : Fragment() {
     private lateinit var mTrashItem: DrawerMenuShortcutItem
     private lateinit var mVersionHistoryItem: DrawerMenuShortcutItem
     private lateinit var mAboutAppAndDevItem: DrawerMenuShortcutItem
-    private lateinit var mPermissionSwitchItem: DrawerMenuShortcutItem
 
     private lateinit var mA11yTool: AccessibilityTool
     private lateinit var mScreenColorPickerTool: ScreenColorPickerTool
@@ -860,14 +858,6 @@ open class DrawerFragment : Fragment() {
             setLongClickAction { TrashAndVersionHistorySettingsActivity.launch(mContext) }
         }
 
-        mPermissionSwitchItem = DrawerMenuShortcutItem(
-            icon = R.drawable.ic_plugin_install_wizard,
-            title = R.string.text_permissions,
-        ).apply {
-            setAction { PermissionSwitchActivity.launch(mContext) }
-            subtitle = "MuseHand 权限开关：全部保留，逐项手动开/关"
-        }
-
         mAboutAppAndDevItem = DrawerMenuShortcutItem(
             icon = R.drawable.ic_about,
             title = R.string.text_about_app_and_developer,
@@ -1141,7 +1131,6 @@ open class DrawerFragment : Fragment() {
             DrawerMenuGroup(R.string.text_permissions, R.drawable.ic_plugin_install_wizard, R.string.text_permission_wizard) {
                 SetupWizards.showPermissionWizard(mActivity)
             },
-            mPermissionSwitchItem,
             mNotificationPostItem,
             mNotificationAccessItem,
             mLocalNetworkPermissionItem,
