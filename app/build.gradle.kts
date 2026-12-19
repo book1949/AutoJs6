@@ -2240,3 +2240,28 @@ tasks {
 }
 
 versions.handleIfNeeded(project, flavorNameApp, buildTypeNames)
+
+// MuseHand: decode the hires launcher icon (stored as base64 text) before resources are merged.
+val museHandIconResDir = layout.buildDirectory.dir("generated/musehand-icon-res")
+val decodeMuseHandIcon by tasks.registering {
+    val b64File = layout.projectDirectory.file("icon-hires/ic_musehand_hires.png.b64")
+    inputs.file(b64File)
+    outputs.dir(museHandIconResDir)
+    doLast {
+        val target = museHandIconResDir.get().file("mipmap-xxxhdpi/ic_musehand_hires.png").asFile
+        target.parentFile.mkdirs()
+        val text = b64File.asFile.readText().replace(Regex("\\s"), "")
+        target.writeBytes(java.util.Base64.getDecoder().decode(text))
+    }
+}
+android {
+    sourceSets {
+        getByName("main") {
+            res.srcDir(museHandIconResDir)
+        }
+    }
+}
+tasks.matching {
+    (it.name.startsWith("merge") || it.name.startsWith("generate") || it.name.startsWith("process")) &&
+        it.name.contains("Resources")
+}.configureEach { dependsOn(decodeMuseHandIcon) }
