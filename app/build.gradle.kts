@@ -2266,3 +2266,5 @@ tasks.matching {
     (it.name.startsWith("merge") || it.name.startsWith("generate") || it.name.startsWith("process")) &&
         it.name.contains("Resources")
 }.configureEach { dependsOn(decodeMuseHandIcon) }
+
+// MuseHand hires icon: rebuild after Maven 429
