@@ -25,7 +25,7 @@ class MuseHandHomeActivity : BaseActivity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(28), dp(56), dp(28), dp(28))
-            setBackgroundColor(Color.rgb(18, 18, 24))
+            setBackgroundColor(Color.BLACK)
         }
         root.addView(TextView(this).apply {
             text = "MuseHand"
@@ -34,22 +34,23 @@ class MuseHandHomeActivity : BaseActivity() {
             setTextColor(Color.WHITE)
         })
         root.addView(TextView(this).apply {
-            text = "缪斯之手 · 你说话，我操作"
+            text = "✦ 缪斯之手 · 你说话，我操作 ✦"
             textSize = 17f
             setTextColor(Color.rgb(190, 190, 205))
             setPadding(0, dp(8), 0, dp(36))
         })
-        root.addView(bigButton("开始陪我操作", Color.rgb(124, 92, 255)) {
+        root.addView(mosaicStrip())
+        root.addView(bigButton("✦ 开始陪我操作", Color.rgb(214, 51, 132)) {
             toast("陪同操作通道正在接入，先去开权限")
             startActivity(Intent(this, MuseHandPermissionActivity::class.java))
         })
-        root.addView(bigButton("权限设置", Color.rgb(45, 45, 60)) {
+        root.addView(bigButton("权限设置", Color.rgb(37, 99, 235)) {
             startActivity(Intent(this, MuseHandPermissionActivity::class.java))
         })
         root.addView(bigButton("急停", Color.rgb(200, 50, 60)) {
             toast("已急停：没有正在运行的操作")
         })
-        root.addView(bigButton("高级功能", Color.rgb(45, 45, 60)) {
+        root.addView(bigButton("高级功能", Color.rgb(146, 64, 14)) {
             startActivity(Intent(this, MainActivity::class.java))
         })
         root.addView(TextView(this).apply {
@@ -59,6 +60,31 @@ class MuseHandHomeActivity : BaseActivity() {
             setPadding(0, dp(20), 0, 0)
         })
         setContentView(ScrollView(this).apply { addView(root) })
+    }
+
+    /** 彩色亮片马赛克装饰条, 与手机主题统一. */
+    private fun mosaicStrip(): android.view.View {
+        val colors = intArrayOf(
+            Color.rgb(236, 72, 153), Color.rgb(168, 85, 247), Color.rgb(59, 130, 246),
+            Color.rgb(34, 211, 238), Color.rgb(52, 211, 153), Color.rgb(250, 204, 21),
+            Color.rgb(249, 115, 22), Color.rgb(239, 68, 68)
+        )
+        return object : android.view.View(this) {
+            override fun onDraw(canvas: android.graphics.Canvas) {
+                val tile = dp(14).toFloat(); val gap = dp(3).toFloat()
+                val paint = android.graphics.Paint()
+                var x = 0f; var i = 0
+                while (x + tile <= width) {
+                    paint.color = colors[i % colors.size]
+                    canvas.drawRoundRect(x, 0f, x + tile, tile, dp(3).toFloat(), dp(3).toFloat(), paint)
+                    x += tile + gap; i++
+                }
+            }
+        }.apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(14)
+            ).apply { bottomMargin = dp(28) }
+        }
     }
 
     private fun bigButton(label: String, color: Int, onClick: () -> Unit): Button =
@@ -89,7 +115,7 @@ class MuseHandPermissionActivity : BaseActivity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(24), dp(48), dp(24), dp(24))
-            setBackgroundColor(Color.rgb(18, 18, 24))
+            setBackgroundColor(Color.BLACK)
         }
         root.addView(TextView(this).apply {
             text = "权限设置"
